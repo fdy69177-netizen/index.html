@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مهندسة فاتي - تصميم البيوت 🏠</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background: #f0f2f5; text-align: center; margin: 0; padding: 20px; }
+        h1 { color: #2c3e50; }
+        .controls { margin-bottom: 20px; background: white; padding: 15px; border-radius: 10px; display: inline-block; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(20, 25px); 
+            grid-template-rows: repeat(20, 25px); 
+            gap: 1px; 
+            background: #ccc; 
+            margin: 0 auto; 
+            width: fit-content;
+            border: 5px solid #2c3e50;
+        }
+        .cell { width: 25px; height: 25px; background: white; cursor: pointer; transition: 0.2s; }
+        .cell:hover { background: #e0e0e0; }
+        .wall { background: #2c3e50 !important; } /* لون الحائط */
+        .room { background: #3498db !important; } /* لون الغرفة */
+        .door { background: #e67e22 !important; } /* لون الباب */
+        
+        button { padding: 10px 20px; cursor: pointer; border: none; border-radius: 5px; margin: 5px; font-weight: bold; }
+        .btn-wall { background: #2c3e50; color: white; }
+        .btn-room { background: #3498db; color: white; }
+        .btn-clear { background: #e74c3c; color: white; }
+    </style>
+</head>
+<body>
+
+    <h1>مخطط بيت الأحلام 🏠📐</h1>
+    <p>اختاري النوع وارسمي على المربعات لتصميم خارطة بيتج!</p>
+
+    <div class="controls">
+        <button class="btn-wall" onclick="currentMode = 'wall'">بناء حائط (أسود)</button>
+        <button class="btn-room" onclick="currentMode = 'room'">تلوين غرفة (أزرق)</button>
+        <button class="btn-clear" onclick="window.location.reload()">مسح الكل 🗑️</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <script>
+        const grid = document.getElementById('grid');
+        let currentMode = 'wall';
+
+        // إنشاء 400 مربع (20 في 20)
+        for (let i = 0; i < 400; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'cell';
+            cell.onclick = function() {
+                if (currentMode === 'wall') {
+                    this.classList.toggle('wall');
+                    this.classList.remove('room');
+                } else if (currentMode === 'room') {
+                    this.classList.toggle('room');
+                    this.classList.remove('wall');
+                }
+            };
+            grid.appendChild(cell);
+        }
+    </script>
+</body>
+</html>
